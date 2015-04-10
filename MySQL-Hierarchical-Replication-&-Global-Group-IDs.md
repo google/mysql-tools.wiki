@@ -210,7 +210,7 @@ UPDATE: During implementation, the check above was simplified so that it didn't 
 
 ### ID Generation
 
-On the root master, ID generation will be done inside *MYSQL_LOG::write(Log_event `*`)* (sql/log.cc, line 1708) and **MYSQL_LOG::write(THD `*`, IO_CACHE `*`, Log_event `*`)** (sql/log.cc, line 1973). The ID will be represented by a 64-bit, unsigned integer, hereafter named group_id. The in-memory group_id variable will track the value of the last consumed ID. Note that writes to the bin log are serialized by locking **MYSQL_LOG::LOCK_log** and we will use this lock to ensure group_ids of events in the bin log are sequential.
+On the root master, ID generation will be done inside **MYSQL_LOG::write(Log_event `*`)** (sql/log.cc, line 1708) and **MYSQL_LOG::write(THD `*`, IO_CACHE `*`, Log_event `*`)** (sql/log.cc, line 1973). The ID will be represented by a 64-bit, unsigned integer, hereafter named group_id. The in-memory group_id variable will track the value of the last consumed ID. Note that writes to the bin log are serialized by locking **MYSQL_LOG::LOCK_log** and we will use this lock to ensure group_ids of events in the bin log are sequential.
 
 All events written to the bin log, except for the FDE, will have a group_id. As stated above, FDEs have a fixed header size which cannot be changed. Therefore they will neither have nor consume a group_id.
 
