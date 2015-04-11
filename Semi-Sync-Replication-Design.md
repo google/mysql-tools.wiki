@@ -16,7 +16,7 @@ To solve the asynchronous problem, we can add different degrees of synchronicity
 
 We propose to do semi-synchronous replication: before telling the client that a transaction has been committed, make sure that the slave receives its replication events first. This is also called 2-safe replication. Below is the picture of a semi-synchronous replication: 
 
-![Semi-Sync Replication](http://google-mysql-tools.googlecode.com/files/repl_picture.png)
+![Semi-Sync Replication](https://raw.githubusercontent.com/google/mysql-tools/master/github/wiki/images/repl_picture.png)
 
 # Detailed Design
 
@@ -124,7 +124,7 @@ In semi-synchronous replication, we are planning to add one mutex and one condit
       * disable the semi-synchronous replication until the replication thread enables it again
       * release innobase_repl_semi_cond_mutex and return from the commit
 
-![trx commit](http://google-mysql-tools.googlecode.com/files/transaction_commit.png)
+![trx commit](https://raw.githubusercontent.com/google/mysql-tools/master/github/wiki/images/transaction_commit.png)
 
 ## Code flow for replication thread
 
@@ -143,7 +143,7 @@ This is the work done by the replication thread when sending binlog events to su
   * if there exist such sessions, wake them up through innobase_repl_semi_cond
   * release innobase_repl_semi_cond_mutex and return
 
-![replication thread](http://google-mysql-tools.googlecode.com/files/replication_thread.png)
+![replication thread](https://raw.githubusercontent.com/google/mysql-tools/master/github/wiki/images/replication_thread.png)
 
 The only one mutex/condition variable create one synchronize point because every committed transaction needs to wait for innobase_repl_semi_cond. When the replication thread wakes up innobase_repl_semi_cond, it has to use broadcast. This might be changed in the future if there are performance issues around the single mutex wait.
 
