@@ -43,7 +43,7 @@ The new values include:
 
    * Innodb_dict_size - number of bytes used for the InnoDB dictionary
    * Innodb_have_atomic_builtins - indicates whether InnoDB uses atomic memory operations in place of pthreads synchronization functions
-   * Innodb_heap_enabled - indicates  whether the InnoDB malloc heap was enabled -- see [http://bugs.mysql.com/bug.php?id=38531 Bug38531]
+   * Innodb_heap_enabled - indicates  whether the InnoDB malloc heap was enabled -- see [Bug38531](http://bugs.mysql.com/bug.php?id=38531)
    * Innodb_long_lock_wait - set when there is a long lock wait on an internal lock. These usually indicate an InnoDB bug. They also occur because the adaptive hash latch is not always released when it should be (such as during an external sort).
    * Innodb_long_lock_waits - incremented once for each internal long lock wait
    * Innodb_os_read_requests - from SHOW INNODB STATUS
