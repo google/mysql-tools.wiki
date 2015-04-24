@@ -22,7 +22,7 @@ The patches include a few big features and many enhancements. The big features a
   * [Fast Master Promotion](https://github.com/google/mysql-tools/wiki/Fast-master-promotion-(historical-document)) - promote a slave to a master without restart
 
 Other enhancements include:
-  * Lossless float dump - support dump and restore of float/double without loss of precision
+  * [Lossless FLOAT dump](https://github.com/google/mysql-tools/wiki/Lossless-FLOAT-dump-(historical-document)) - support dump and restore of float/double without loss of precision
   * Use 8X less memory for account and table privileges
   * Use fastest compression rather than the default level for client/mysqld networking
   * [InnoDB Sampling](https://github.com/google/mysql-tools/wiki/InnoDB-Sampling-(historical-document)) - control the number of leaf blocks sampled for optimizer statistics
