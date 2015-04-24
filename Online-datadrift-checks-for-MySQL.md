@@ -18,7 +18,7 @@ The checksum statements are run directly on masters. They are written to the bin
 
 ## Row Estimation
 
-Run **SHOW TABLE STATUS** for each database to get an estimate on the number of rows in each table. Determine the rate at which the checksum SQL statements should be run from the estimated row count, the number of rows per chunk (**--rows_per_chunk**) and the time in which the job should finish (**--hours_to_run**). Statements are run sequentially. If **--hours_to_run** is too small, the checksum job will not finish in the expected time. Statements will not be run concurrently to catch up.
+Run **SHOW TABLE STATUS** for each database to get an estimate on the number of rows in each table. Determine the rate at which the checksum SQL statements should be run from the estimated row count, the number of rows per chunk (`--rows_per_chunk`) and the time in which the job should finish (`--hours_to_run`). Statements are run sequentially. If `--hours_to_run` is too small, the checksum job will not finish in the expected time. Statements will not be run concurrently to catch up.
 
 ### Checksum SQL
 
